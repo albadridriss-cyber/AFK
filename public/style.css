@@ -1,0 +1,214 @@
+:root {
+  --bg: #10141b;
+  --panel: #171d27;
+  --panel2: #1d2530;
+  --border: #2a3444;
+  --text: #dfe6ef;
+  --muted: #8a97a8;
+  --accent: #4ade80;
+  --accent2: #38bdf8;
+  --danger: #f87171;
+  --slot: #232b38;
+  --slot-hover: #2e3a4d;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  touch-action: manipulation;
+}
+.hidden { display: none !important; }
+.error { color: var(--danger); }
+.hint { color: var(--muted); font-size: 12px; margin-top: 8px; }
+.label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+
+/* ---------- layout ---------- */
+.app { display: flex; height: 100vh; }
+.sidebar {
+  width: 290px; min-width: 250px; flex: 0 0 auto;
+  background: var(--panel); border-right: 1px solid var(--border);
+  padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+}
+.sidebar h1 { font-size: 18px; margin: 0; }
+.serverLine { color: var(--muted); font-size: 12px; }
+main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+header {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 10px 14px; background: var(--panel); border-bottom: 1px solid var(--border);
+}
+.selBox { min-width: 140px; }
+.selName { font-size: 16px; font-weight: 600; color: var(--accent); }
+.heldInfo { color: var(--muted); margin-left: auto; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- accounts ---------- */
+.account {
+  background: var(--panel2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 10px; margin-bottom: 8px; cursor: default;
+}
+.account.selected { border-color: var(--accent); }
+.account .row { display: flex; align-items: center; gap: 8px; }
+.account .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account .detail { color: var(--muted); font-size: 11px; margin: 3px 0 6px; word-break: break-word; }
+.account .btns { display: flex; gap: 6px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; background: #555; }
+.dot.online { background: var(--accent); }
+.dot.connecting, .dot.auth, .dot.reconnecting { background: #fbbf24; animation: pulse 1.2s infinite; }
+.dot.failed, .dot.banned { background: var(--danger); }
+.dot.offline { background: #555; }
+@keyframes pulse { 50% { opacity: .35; } }
+.badge {
+  font-size: 10px; padding: 1px 6px; border-radius: 999px; margin-left: auto;
+  background: #2b3648; color: var(--muted); flex: 0 0 auto;
+}
+.badge.microsoft { background: #1e3a5f; color: var(--accent2); }
+.badge.offline { background: #2e2a1e; color: #fbbf24; }
+
+button, .slot, .mslot { user-select: none; }
+button {
+  background: var(--accent); border: 0; color: #08130b; font-weight: 600;
+  padding: 7px 12px; border-radius: 6px; cursor: pointer; font-size: 13px;
+}
+button:hover { filter: brightness(1.1); }
+button.ghost { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 4px 10px; }
+button.ghost:hover { color: var(--text); }
+.account .btns button { padding: 4px 10px; font-size: 12px; }
+button.danger { background: transparent; border: 1px solid var(--border); color: var(--danger); }
+
+#addForm { display: flex; flex-direction: column; gap: 7px; background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+#addForm h3 { margin: 0 0 2px; font-size: 13px; }
+#addForm input, #addForm select {
+  background: var(--slot); border: 1px solid var(--border); color: var(--text);
+  border-radius: 6px; padding: 7px 9px; font-size: 13px; width: 100%;
+}
+.check { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 12px; }
+.check.small { flex: 0 0 auto; padding: 0 4px; }
+
+/* ---------- console ---------- */
+#consolePanel {
+  flex: 1 1 46%; display: flex; flex-direction: column; min-height: 160px;
+  border-bottom: 1px solid var(--border); background: var(--panel);
+}
+#chatFeed { flex: 1; overflow-y: auto; padding: 10px 14px; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; }
+#chatFeed .line { padding: 1.5px 0; word-break: break-word; }
+#chatFeed .t { color: var(--muted); margin-right: 6px; }
+#chatFeed .a { color: var(--accent2); margin-right: 6px; }
+#chatFeed .player { color: var(--text); }
+#chatFeed .system { color: var(--muted); }
+#chatFeed .error { color: var(--danger); }
+#chatFeed .whisper { color: #c084fc; }
+#chatFeed .info { color: #fbbf24; }
+#chatFeed .mention { background: rgba(74, 222, 128, .14); border-radius: 4px; }
+#chatForm { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--border); }
+#chatInput {
+  flex: 1; background: var(--slot); border: 1px solid var(--border); color: var(--text);
+  border-radius: 6px; padding: 8px 10px; font-size: 13px;
+}
+
+/* ---------- inventory ---------- */
+#invPanel { flex: 0 0 auto; padding: 10px 14px 14px; background: var(--panel); overflow-y: auto; }
+.invHead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.slotGrid { display: grid; grid-template-columns: repeat(9, 44px); gap: 4px; margin: 6px 0 10px; }
+.slotGrid:empty { display: none; }
+.slot {
+  position: relative; width: 44px; height: 44px; background: var(--slot);
+  border: 1px solid var(--border); border-radius: 5px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; font-size: 17px;
+}
+.slot:hover { background: var(--slot-hover); border-color: var(--accent2); }
+.slot.held { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.slot.qc { border-color: var(--accent); background: rgba(74, 222, 128, .18); }
+.slot img, .mslot img {
+  image-rendering: pixelated;      /* keep Minecraft textures sharp */
+  pointer-events: none;
+}
+.slot .item-img {
+  width: 30px; height: 30px;
+  image-rendering: pixelated;      /* keep 1.8.9 textures sharp */
+  pointer-events: none;
+}
+.slot .fallback {
+  width: 100%; height: 100%;
+  display: none;                   /* revealed via img onerror */
+  align-items: center; justify-content: center;
+  font-size: 8.5px; line-height: 1.15; text-align: center;
+  color: var(--muted); padding: 2px; overflow: hidden; word-break: break-word;
+}
+.slot .count {
+  position: absolute; right: 2px; bottom: 1px; z-index: 3;   /* over the texture */
+  font-size: 10.5px; font-weight: 700;
+  color: #fff; text-shadow: 0 1px 2px #000, 0 0 3px #000;
+}
+.slot .durability-bar {
+  position: absolute; left: 3px; right: 3px; bottom: 2px; z-index: 3;  /* bottom edge over texture */
+  height: 3px; background: #111; border-radius: 2px; overflow: hidden;
+  box-shadow: 0 0 2px #000;
+}
+.slot .durability-fill { display: block; height: 100%; background: var(--accent); }
+.slot .empty { color: #3a465a; }
+
+/* mini hotbar */
+#miniHotbar { display: flex; gap: 3px; }
+.mslot {
+  width: 34px; height: 34px; background: var(--slot); border: 1px solid var(--border);
+  border-radius: 5px; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: #55627a; cursor: pointer; position: relative;
+}
+.mslot:hover { background: var(--slot-hover); }
+.mslot.held { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; color: var(--text); }
+.mslot .item-img {
+  width: 24px; height: 24px;
+  image-rendering: pixelated; pointer-events: none;
+}
+.mslot .fallback {
+  width: 100%; height: 100%;
+  display: none; align-items: center; justify-content: center;
+  font-size: 7px; line-height: 1.1; text-align: center;
+  color: var(--muted); overflow: hidden; word-break: break-word; padding: 1px;
+}
+.mslot .count { position: absolute; right: 1px; bottom: 0; font-size: 9px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px #000; z-index: 3; }
+
+/* custom tooltip — classic Minecraft dark-purple item tooltip */
+#custom-tooltip {
+  position: absolute;
+  display: none;
+  background-color: rgba(16, 0, 16, 0.95);
+  border: 2px solid #2d0a63;        /* Minecraft tooltip border color */
+  border-radius: 3px;
+  padding: 5px 8px;
+  color: white;
+  font-family: 'Minecraft', ui-monospace, Consolas, monospace;
+  font-size: 14px;
+  pointer-events: none;             /* never blocks mouse clicks */
+  z-index: 10000;
+  max-width: 260px;
+  box-shadow: inset 0 0 0 2px #1a0033, 0 6px 20px #0008;
+}
+#custom-tooltip .tt-title { color: #fff; font-weight: bold; margin-bottom: 4px; }
+#custom-tooltip .tt-lore { color: #aaa; font-size: 12px; line-height: 1.2; }
+#custom-tooltip .tt-lore:last-child { color: #7dd; } /* durability line */
+
+/* auth overlay */
+#authOverlay {
+  position: fixed; inset: 0; background: #0b0f16e6; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+}
+.authCard { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 22px; width: 320px; text-align: center; }
+.authCard input {
+  width: 100%; margin: 10px 0; background: var(--slot); border: 1px solid var(--border);
+  color: var(--text); border-radius: 6px; padding: 9px 10px;
+}
+
+/* mobile */
+@media (max-width: 760px) {
+  .app { flex-direction: column; height: auto; }
+  .sidebar { width: 100%; border-right: 0; border-bottom: 1px solid var(--border); }
+  main { min-height: 100vh; }
+  .slotGrid { grid-template-columns: repeat(9, minmax(30px, 40px)); }
+  .slot { width: 100%; aspect-ratio: 1; height: auto; }
+  .heldInfo { display: none; }
+}

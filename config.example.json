@@ -1,0 +1,55 @@
+{
+  "server": {
+    "host": "localhost",
+    "port": 25565,
+    "version": "1.20.1"
+  },
+  "web": {
+    "port": 3000,
+    "password": ""
+  },
+  "autoLogin": {
+    "enabled": true,
+    "command": "/login {password}",
+    "registerCommand": "/register {password} {password}",
+    "delayMs": 1500,
+    "maxRetries": 3,
+    "loginTrigger": "(?:\\/?log ?in|login|sign ?in|登录|登入|войти|войдите|вход|iniciar sesi[oó]n|entrar|einloggen|anmelden)",
+    "registerTrigger": "(?:\\/?register|not registered|please register|注册|登记|зарегистри|registriere|registrate|registrar)",
+    "loginSuccess": "(?:successfully logged in|logged in!|welcome back|you are now logged in)"
+  },
+  "reconnect": {
+    "enabled": true,
+    "delayMs": 5000,
+    "maxRetries": 5
+  },
+  "autoJoin": {
+    "enabled": true,
+    "slot": 22,
+    "command": "/compass",
+    "gameDimension": "the_end",
+    "lobbyDimension": "overworld"
+  },
+  "chatManager": {
+    "filters": [],
+    "muted": [],
+    "autoResponses": [],
+    "highlightMentions": true
+  },
+  "accounts": [
+    {
+      "name": "Steve",
+      "password": "change-me",
+      "mode": "offline",
+      "autostart": true,
+      "registered": false
+    },
+    {
+      "name": "MyMicrosoftAlt",
+      "password": "",
+      "mode": "microsoft",
+      "autostart": false,
+      "registered": false
+    }
+  ]
+}

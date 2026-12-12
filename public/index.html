@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alt Manager — Minecraft alts</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <div id="authOverlay" class="hidden">
+    <div class="authCard">
+      <h2>⚔ Alt Manager</h2>
+      <p>This dashboard is password protected (WEB_PASSWORD).</p>
+      <input id="authKey" type="password" placeholder="Password" autocomplete="current-password">
+      <button id="authBtn">Unlock</button>
+      <p id="authError" class="error"></p>
+    </div>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <h1>⚔ Alt Manager</h1>
+      <div class="serverLine" id="serverLine">—</div>
+
+      <div id="accountList"></div>
+
+      <form id="addForm" autocomplete="off">
+        <h3>Add account</h3>
+        <input name="name" placeholder="Username / MSA label" required>
+        <input name="password" type="password" placeholder="Password (AuthMe / offline)">
+        <select name="mode">
+          <option value="offline">Offline / cracked</option>
+          <option value="microsoft">Microsoft (premium)</option>
+        </select>
+        <label class="check"><input type="checkbox" name="autostart" checked> Auto-connect on boot</label>
+        <button type="submit">Add account</button>
+      </form>
+
+      <div class="hint">
+        Microsoft accounts: on first connect a <b>device code link</b> is printed here and in the
+        server console — open it on your phone to sign in. Tokens are cached on the server volume.
+      </div>
+    </aside>
+
+    <main>
+      <header>
+        <div class="selBox">
+          <div class="label">Selected account</div>
+          <div id="selectedName" class="selName">—</div>
+        </div>
+        <div id="miniHotbar" title="Left-click: select slot · Right-click: use item (right-click action)"></div>
+        <div id="heldInfo" class="heldInfo">Held: —</div>
+      </header>
+
+      <section id="consolePanel">
+        <div id="chatFeed"></div>
+        <form id="chatForm" autocomplete="off">
+          <input id="chatInput" placeholder="Type a message, or /command… (↑/↓ history)">
+          <label class="check small" title="Send from every online account"><input type="checkbox" id="bcAll"> broadcast</label>
+          <button>Send</button>
+        </form>
+      </section>
+
+      <section id="invPanel">
+        <div class="invHead">
+          <div class="label" id="containerLabel">Server Menu</div>
+          <button id="closeWinBtn" class="ghost">Close window</button>
+        </div>
+        <div id="containerArea" class="slotGrid"></div>
+        <div class="label">Player inventory (27)</div>
+        <div id="mainArea" class="slotGrid"></div>
+        <div class="label">Hotbar (9)</div>
+        <div id="hotbarArea" class="slotGrid"></div>
+        <div class="hint">
+          In the grids: <b>left</b> = pickup/place · <b>right</b> = split/use ·
+          <b>shift+left</b> = quick move · <b>middle</b> = grab stack · <b>alt+click</b> = drop one ·
+          keys <b>1–9</b> while hovering = swap with that hotbar slot · <b>drag</b> = quick-craft (split stack).
+          Use the mini hotbar above to select / right-click-use items.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

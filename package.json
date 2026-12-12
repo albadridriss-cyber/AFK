@@ -1,0 +1,24 @@
+{
+  "name": "alt-manager",
+  "version": "1.0.0",
+  "description": "Manage multiple Minecraft accounts (alts): auto-login, auto-reconnect, chat tools, hotbar & inventory control via console CLI + web GUI. For personal/testing use on servers you own or have permission to use.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node --max-old-space-size=1024 src/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "minecraft",
+    "mineflayer",
+    "alts",
+    "accounts",
+    "railway"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "mineflayer": "^4.20.0",
+    "ws": "^8.18.0"
+  }
+}
